@@ -187,6 +187,7 @@ def main(args):
     # Visualization
     igfs_names = [x.replace('igfs_', '') for x in regex]
     igfs_names = ['Mean', 'Median', 'Mode (mean)', 'Mode (median)']
+    igfs_names = ['Mean', 'Median', 'Frequency (mean tie-break)', 'Frequency (mean tie-break)']
     viz_res_igfs(df_list_mean_std, igfs_names, args, viz_path)
 
 

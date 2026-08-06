@@ -224,6 +224,7 @@ def main(args):
     igfs_names = [x.replace('igfs_', '') for x in regex]
     #igfs_names = ['Attr class 0', 'Attr class 1', 'Attr class 0 and 1 (50%)', 'Attr class 0 and 1 (module)']
     igfs_names = ['Mean', 'Median', 'Mode (mean)', 'Mode (median)']
+    #igfs_names = ['Mean', 'Median', 'Frequency (mean tie-break)', 'Frequency (mean tie-break)']
     viz_res_igfs(df_list_mean_std, igfs_names, args, viz_path)
 
 if __name__ == '__main__':

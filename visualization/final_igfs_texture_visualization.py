@@ -243,15 +243,15 @@ def main(args):
 
     # Legend names (friendly)
     igfs_names = [x.replace('igfs_', '') for x in regex]
-    igfs_names = ['Attr class 0', 'Attr class 1', 'Attr class 0 and 1 (50%)', 'Attr class 0 and 1 (module)']
-    #igfs_names = ['Mean', 'Median', 'Mode (mean)', 'Mode (median)']
+    igfs_names = ['Class 0 only', 'Class 1 only', 'Balanced (50/50)', 'Magnitude-based']
+    #igfs_names = ['Mean', 'Median', 'Frequency (mean)', 'Frequency (median)']
     viz_res_igfs(df_list_mean_std, igfs_names, args, viz_path)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     GLOBAL_DATA_PATH = './data/processed/'
     parser.add_argument('--root_data_path', default=GLOBAL_DATA_PATH, type=str)
-    parser.add_argument('--db', default='crohn', type=str)
+    parser.add_argument('--db', default='all', type=str)
     parser.add_argument('--vars', default=30, type=int)
     parser.add_argument('--comparison', default='samples', type=str)
     parser.add_argument('--type', default='median', type=str)
