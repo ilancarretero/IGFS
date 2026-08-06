@@ -1,4 +1,4 @@
-<h1 align="center">🧬 Class-Conditioned Aggregation of Integrated Gradients<br>for Global Feature Selection in High-Dimensional Biological Data</h1>
+<h1 align="center">🧬 Class-Conditioned Aggregation of Integrated Gradients for Global Feature Selection in High-Dimensional Biological Data</h1>
 
 <p align="center">Ilán Carretero, Rocío del Amor, Valery Naranjo</p>
 <p align="center"><b>Submitted to IEEE Access</b></p>
