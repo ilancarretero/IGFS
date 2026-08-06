@@ -107,7 +107,7 @@ The pipeline maps directly onto the three blocks of the framework figure above.
 
 **1. Task-specific neural model.** An autoencoder `f_φ` / `g_θ` is trained jointly with a classification head `h_ψ` on the latent code `z_i`, optimizing a weighted sum of a reconstruction loss (`MSE`) and a classification loss (`BCEWithLogits`, optionally class-weighted). The reconstruction branch acts as a regularizer that keeps the latent space informative when the sample-to-feature ratio is extreme. Only the classification branch `F = h_ψ ∘ f_φ` is exposed for attribution.
 
-**2. Out-of-fold feature attribution.** For each of 3 seeds × 5 folds, the trained model is applied to its held-out validation fold and Integrated Gradients (900 steps) is computed on `F`, producing an attribution vector `a_i ∈ ℝ^{n_c}` per sample. Attributions are collected into a matrix `A` (samples × features) and are also filtered to the subset `C_r` of *correctly predicted* samples, so that the ranking is built only from evidence backing correct decisions. Both variants are saved: `acc` (correct only) and `full` (all validation samples).
+**2. Out-of-fold feature attribution.** For each of 3 seeds × 5 folds, the trained model is applied to its held-out validation fold and Integrated Gradients (50 steps) is computed on `F`, producing an attribution vector `a_i ∈ ℝ^{n_c}` per sample. Attributions are collected into a matrix `A` (samples × features) and are also filtered to the subset `C_r` of *correctly predicted* samples, so that the ranking is built only from evidence backing correct decisions. Both variants are saved: `acc` (correct only) and `full` (all validation samples).
 
 **3. Class-conditioned feature selection.** `A` is split into `A_0` and `A_1` by ground-truth label. Each block is aggregated into a per-class score vector (`c_0`, `c_1`) and ranked **in opposite directions** — class 0 ascending (most negative evidence first), class 1 descending (most positive evidence first) — yielding two class-conditioned rankings `π^(0)` and `π^(1)`. These are then fused into the final top-`k` selection `S_k`.
 
@@ -178,11 +178,11 @@ Each stage ships its own pinned requirements file so that the heavy PyTorch/Capt
 
 ### Supported Datasets
 
-| Dataset | Samples (train / test) | Features | Classes | Source |
-|---------|------------------------|----------|---------|--------|
-| Colon | 49 / 13 | 2,000 | `normal` / `colon` | [Princeton Oncology](http://genomics-pubs.princeton.edu/oncology/affydata/index.html) |
-| Leukemia | 57 / 15 | 7,129 | `ALL` / `AML` | [Kaggle · Gene Expression](https://www.kaggle.com/datasets/crawford/gene-expression) |
-| Crohn | 101 / 26 | 22,283 | `normal` / `crohn` | [NCBI GEO · GDS1615](https://www.ncbi.nlm.nih.gov/sites/GDSbrowser?acc=GDS1615) |
+| Dataset | Samples | Features | Classes | 
+|---------|------------------------|----------|---------|
+| Colon | 62 | 2,000 | `normal` / `colon` | 
+| Leukemia | 72 | 7,129 | `ALL` / `AML` | 
+| Crohn | 127 | 22,283 | `normal` / `crohn` | 
 
 The reference publication for each dataset is stored alongside its download URL in `data/external/<dataset>/`.
 
@@ -235,7 +235,7 @@ python src/models/IGFS_opt/main_igfs_opt.py \
 
 | Hyperparameter | Values |
 |----------------|--------|
-| `learning_rate` | `1e-3`, `5e-4`, `1e-4`, `5e-5`, `1e-5` |
+| `learning_rate` | `5e-2`, `1e-3`, `5e-4`, `1e-4`, `5e-5`, `1e-5` |
 | `optimizer` | `adam`, `Nadam`, `adamW` |
 | `ae_arch` | `small`, `big` (per-dataset encoder geometries) |
 | `latent_space` | `8` – `32`, step `8` |
@@ -399,7 +399,7 @@ project_root/
 | Seeds | `0`, `1`, `2` — full pipeline repeated per seed |
 | Cross-validation | Frozen 5-fold stratified split of the training set |
 | Feature budgets | `10, 20, 30, 40, 50, 75, 100, 150, 200` |
-| Attribution | Integrated Gradients (Captum), 900 steps, zero baseline |
+| Attribution | Integrated Gradients (Captum), 50 steps, zero baseline |
 | Preprocessing | `MinMaxScaler` throughout Stages 1, 2 and 4 (the decoder ends in a sigmoid, so inputs must live in `[0, 1]`), fitted on training data only. The two earliest Stage 2 regimes — `igfs_attr` and `igfs_attr_opt` — instead use `StandardScaler` |
 | Downstream classifiers | NB, SVC (RBF), Random Forest, k-NN, Logistic Regression, XGBoost |
 | Reported metrics | ACC, SEN, SPE, PPV, NPV, F1, AUC on the untouched test split |
