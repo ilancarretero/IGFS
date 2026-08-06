@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: helpers for the validation-loss early-stopping regime
+#
+# Adds to the baseline helpers the Optuna-derived configuration (get_params), a
+# configurable encoder/decoder builder, batched training through
+# FastTensorDataLoader, explicit L1/L2 penalties, and checkpointing of the
+# lowest-validation-loss model.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

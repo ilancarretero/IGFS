@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: attribution extraction (early stopping on validation loss)
+#
+# Same pipeline as igfs_attr, but the network is built from the Optuna-selected
+# configuration (get_params) and training stops after 500 epochs without an
+# improvement in validation loss. The best checkpoint is cached to disk and
+# reloaded on later runs, so re-extracting attributions does not retrain.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

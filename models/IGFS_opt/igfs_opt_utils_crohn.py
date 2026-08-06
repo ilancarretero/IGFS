@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: search utilities (Crohn)
+#
+# Crohn counterpart of igfs_opt_utils, with the deeper encoder stack required by
+# the 22,283-feature input.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

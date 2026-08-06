@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: model, training loop and attribution helpers (baseline)
+#
+# Defines the end-to-end autoencoder + classifier, the SubModel wrapper that
+# exposes only F = h_psi o f_phi to Captum, the train/evaluate loops, the
+# classification report, the Integrated Gradients call (900 steps) and the
+# per-class attribution wrangling that feeds Stage 3.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

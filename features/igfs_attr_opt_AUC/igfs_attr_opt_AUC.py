@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: attribution extraction (early stopping on validation AUC)
+#
+# Checkpoint selection switches from validation loss to validation AUC and a
+# ReduceLROnPlateau scheduler is added. Configured for the colon and leukemia
+# benchmarks; see the *_crohn module for the higher-dimensional Crohn setup.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

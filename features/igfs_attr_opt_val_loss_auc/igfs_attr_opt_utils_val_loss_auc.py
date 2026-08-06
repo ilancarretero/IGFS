@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: helpers for the joint AUC + loss regime
+#
+# Same building blocks as the other regimes; the difference is concentrated in
+# train_eval_loop, which gates checkpointing on both metrics simultaneously and
+# only starts tracking them after the warm-up period.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

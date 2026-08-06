@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: helpers for the validation-AUC early-stopping regime
+#
+# Identical to the validation-loss helpers except that the per-epoch AUC is
+# computed from the sigmoid of the classifier logits and drives both
+# checkpointing and the early-stopping counter.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification helpers (validation-AUC criterion)
+#
+# Same MLflow instrumentation, with the checkpoint selected by validation AUC.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

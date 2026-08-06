@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification entry point (validation-loss criterion)
+#
+# Launch from the project root. Set the MLflow tracking URI to your own server
+# before running.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

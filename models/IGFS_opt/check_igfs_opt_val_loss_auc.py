@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification run (joint AUC + loss criterion)
+#
+# Verification counterpart of the regime finally used in Stage 2: a checkpoint
+# counts only when the validation AUC does not decrease and the validation loss
+# does not increase.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

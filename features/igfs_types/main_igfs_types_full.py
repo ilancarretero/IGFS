@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 3: entry point (all validation samples)
+#
+# Same sweep as main_igfs_types.py but over the 'full' attribution tables and
+# using the original, non-iterative pos_neg fusion. Kept to reproduce the
+# ablation that motivated the iterative variant and the pos_neg_mod merge.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

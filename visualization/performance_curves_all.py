@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: performance-vs-budget curves, IGFS against the SoA selectors
+#
+# Main comparison figure: SNeL-FS, FsNet, CAE (unsupervised), CAE (supervised)
+# and IGFS on the same axes, per dataset or pooled over the three benchmarks.
+# -----------------------------------------------------------------------------
+
 # CODE TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules
@@ -16,6 +23,7 @@ def main(args):
     trial_val_loss = '_best_v_loss_acc_mod'
     trial_auc = '_AUC_acc_mod'
     fs_methods_full = ['snel_batch_full', 'fsnet_recon_1_acc_1_batch_8', 'cae_u_batch_full', 'cae_s_recon_1_acc_1_batch_full', 'igfs_median_acc_pos_neg_mod']
+    #fs_methods_full = []
     fs_methods_8 = ['snel_batch_full', 'fsnet_recon_1_acc_1_batch_8', 'cae_u_batch_8', 'cae_s_recon_1_acc_1_batch_8', 'igfs_median_acc_pos_neg']
     fs_methods = fs_methods_full
     if args.db == 'all':
@@ -46,13 +54,13 @@ def main(args):
     df_list_mean_std = performance_curves_all_utils.data_wrangling(fs_datasets)
     
     # Visualization
-    fs_methods = ['SNeL-FS', 'FsNet', 'CAEu', 'CAEs', 'IGFS']
-    performance_curves_all_utils.viz_igfs(df_list_mean_std, fs_methods, args, viz_path)
+    fs_methods = ['SNeL-FS', 'FsNet', 'CAEu', 'CAEs', 'IGFS (ours)']
+    performance_curves_all_utils.viz_igfs_3(df_list_mean_std, fs_methods, args, viz_path)
     print('debug')
     
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--db', default='crohn', type=str)
+    parser.add_argument('--db', default='leukemia', type=str)
     args = parser.parse_args()
     main(args)
     

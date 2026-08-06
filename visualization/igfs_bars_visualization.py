@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: bar charts of the IGFS ablations
+#
+# Same layout as bars_visualization but slicing at a fixed feature budget
+# (--vars), which is how the aggregation-operator and class-fusion ablation
+# figures are produced.
+# -----------------------------------------------------------------------------
+
 # CODE TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules
@@ -82,7 +90,7 @@ def main(args):
     # Visualization
     igfs_names = [x.replace('igfs_', '') for x in regex]
     igfs_names = ['Attr class 0', 'Attr class 1', 'Attr class 0 and 1 (50%)', 'Attr class 0 and 1 (module)']
-    igfs_names = ['Mean', 'Median', 'Mode (mean)', 'Mode (median)']
+    #igfs_names = ['Mean', 'Median', 'Mode (mean)', 'Mode (median)']
     igfs_bars_visualization_utils.viz_res_igfs(df_list_mean_std, igfs_names, args, viz_path)
     
     

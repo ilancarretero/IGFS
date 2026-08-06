@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification entry point, AUC criterion (colon / leukemia)
+#
+# Launch from the project root.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

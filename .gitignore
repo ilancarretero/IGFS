@@ -1,4 +1,18 @@
+# -----------------------------------------------------------------------------
+# IGFS - files excluded from version control.
+# -----------------------------------------------------------------------------
+
+# Third-party state-of-the-art selectors: obtain them from the authors' public
+# repositories (or by e-mail) and drop them here.
 /features/cae_s/
 /features/cae_u/
 /features/fsnet/
 /features/snel/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+
+# Scratch copy of the ablation figure script; the published version is
+# visualization/final_igfs_texture_visualization.py
+/visualization/prueba.py

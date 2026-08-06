@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: model factory and training utilities for the search
+#
+# Builds the encoder / decoder / classifier from an Optuna trial, provides
+# FastTensorDataLoader (a low-overhead replacement for TensorDataset +
+# DataLoader on small in-memory cohorts), applies the L1/L2 penalties, and runs
+# the train/evaluate loop that produces the score of the trial.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

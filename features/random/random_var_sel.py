@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Random-selection baseline
+#
+# Lower reference of the benchmark: whatever a selector achieves has to be read
+# against what an equally sized random subset already achieves.
+# -----------------------------------------------------------------------------
+
 # Code to make random variable selection 
 
 # Import modules

@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: performance-vs-budget curves across the IGFS variants
+#
+# Ablation counterpart of performance_curves.py: instead of comparing IGFS with
+# external selectors, it compares the IGFS aggregation and fusion variants
+# against each other.
+# -----------------------------------------------------------------------------
+
 # CODE TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

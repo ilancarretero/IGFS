@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: entry point, AUC regime (colon / leukemia)
+#
+# Launch from the project root.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

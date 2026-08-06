@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: attribution extraction, AUC regime (Crohn)
+#
+# Crohn-specific copy of igfs_attr_opt_AUC: identical logic wired to the *_crohn
+# helpers, which carry the 22,283-feature encoder geometry and their own
+# Optuna-selected hyperparameters.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

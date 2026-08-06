@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: entry point (joint AUC + loss criterion)
+#
+# Launch from the project root.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

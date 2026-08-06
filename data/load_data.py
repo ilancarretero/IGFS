@@ -1,3 +1,14 @@
+# -----------------------------------------------------------------------------
+# IGFS - Data access layer
+#
+# Single entry point for reading the processed gene-expression benchmarks.
+# Expression matrices are stored features x samples and are transposed here;
+# string labels are mapped to {0, 1}; the frozen 5-fold partition is read from
+# the *_idx_cv workbooks (one column per fold, padded with the sentinel 900).
+# Also owns the global experiment grid -- feature budgets and seeds -- so every
+# stage of the pipeline sweeps exactly the same configurations.
+# -----------------------------------------------------------------------------
+
 # Module to read and load data
 
 # Import modules

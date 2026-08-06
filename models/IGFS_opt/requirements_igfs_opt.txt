@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: pinned dependencies for the Optuna hyperparameter search.
+#
+# Same PyTorch/Captum stack as Stage 2, plus optuna.
+# -----------------------------------------------------------------------------
+
 captum==0.6.0
 numpy==1.22.2
 optuna==3.4.0

@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: entry point, AUC regime (Crohn)
+#
+# Launch from the project root. The seed list is narrowed to [0, 1] here: the
+# Crohn runs are the most expensive of the benchmark and seed 2 was extracted
+# separately.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

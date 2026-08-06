@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: filtering, aggregation and plotting helpers for the bar charts
+#
+# Filters rows by fs_method prefix, aggregates AUC per downstream model, and
+# draws the grouped bars with the standard deviation as error bars.
+# -----------------------------------------------------------------------------
+
 # FUNCTIONS TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

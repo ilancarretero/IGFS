@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: composition analysis of the fused selections
+#
+# Diagnostic script. Given a fused selection (pos_neg or pos_neg_mod), reports
+# how many of its features come from the positive-class ranking, from the
+# negative-class ranking, or from both -- i.e. how balanced the class-conditioned
+# fusion actually turned out for a given dataset and budget.
+# -----------------------------------------------------------------------------
+
 # Code to check the positive-negative module variable selection 
 
 # Import modules

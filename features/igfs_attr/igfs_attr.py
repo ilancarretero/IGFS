@@ -1,3 +1,13 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: attribution extraction (baseline regime)
+#
+# Trains the autoencoder + classification head on each CV fold with a fixed
+# epoch budget and hyperparameters read from opt_hyper.xlsx, then applies
+# Integrated Gradients to the classification branch on the held-out fold.
+# Returns four attribution tables per seed: class 0 / class 1 crossed with
+# 'acc' (correctly predicted samples) and 'full' (all validation samples).
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

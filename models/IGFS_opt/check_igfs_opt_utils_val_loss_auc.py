@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification helpers (joint AUC + loss criterion)
+#
+# MLflow-instrumented version of the joint-criterion training loop, including the
+# warm-up period before checkpointing starts.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

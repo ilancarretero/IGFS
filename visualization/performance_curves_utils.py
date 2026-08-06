@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: helpers for the SoA performance curves
+#
+# Splits the results CSV by selection method, averages AUC per budget across
+# classifiers and seeds, and renders the curves. The 'all' row (no selection) is
+# dropped here because it has no budget axis.
+# -----------------------------------------------------------------------------
+
 # FUNCTIONS TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

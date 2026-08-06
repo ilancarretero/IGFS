@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification helpers, AUC criterion (Crohn)
+#
+# Crohn counterpart of check_igfs_opt_utils_AUC.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

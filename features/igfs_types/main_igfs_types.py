@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 3: entry point (correctly-predicted samples)
+#
+# Sweeps the whole Stage 3 grid in a single call: 3 seeds x 9 feature budgets x
+# 4 aggregation operators x 4 class-fusion strategies, writing one workbook per
+# combination under feature_importance/igfs_<selector>_<type>_<fusion>/.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

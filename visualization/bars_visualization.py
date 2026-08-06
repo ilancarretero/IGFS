@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: bar charts of downstream AUC per classifier
+#
+# Pools the IGFS and SoA result CSVs and draws one grouped bar per selection
+# variant for each downstream classifier. --comparison picks the ablation axis:
+# selector (aggregation operator), type (sample subset), samples (class fusion)
+# or all_rand_igfs (IGFS vs. random vs. no selection).
+# -----------------------------------------------------------------------------
+
 # CODE TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

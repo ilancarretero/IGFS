@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Random-selection baseline: entry point
+#
+# Draws k features uniformly at random over the same seeds and budgets as IGFS,
+# writing selection files with the identical naming scheme so that Stage 4 can
+# consume them without any special-casing.
+# -----------------------------------------------------------------------------
+
 # Main code to select random features with random method
 
 # Import modules

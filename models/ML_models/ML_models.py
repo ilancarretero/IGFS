@@ -1,3 +1,13 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 4: downstream evaluation of the selected feature subsets
+#
+# Scales the data, resolves a selection workbook into column indices of the
+# original expression matrix, and trains six classifiers -- Gaussian NB, RBF
+# SVC, Random Forest, k-NN, Logistic Regression and XGBoost -- on the untouched
+# test split. ACC, SEN, SPE, PPV, NPV, F1 and AUC are logged to MLflow, one run
+# per (seed, budget, classifier).
+# -----------------------------------------------------------------------------
+
 # Code to run ML and obtain metrics for the selected variables in each model
 
 # Import modules

@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: Optuna search space and objective
+#
+# Defines the 13-dimensional search space -- architecture, optimizer, loss
+# weighting, regularization, batching -- and the objective, which is the mean
+# validation AUC across the five frozen folds. Maximized by main_igfs_opt.py.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

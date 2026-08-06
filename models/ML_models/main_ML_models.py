@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 4: entry point
+#
+# Evaluates one selection method end to end. --fs_method names the subdirectory
+# under feature_importance/ (e.g. igfs_median_acc_pos_neg_mod); passing 'all'
+# skips selection altogether and trains on the complete feature set, which is
+# the no-selection reference reported in the paper.
+# -----------------------------------------------------------------------------
+
 # Main code to compute ML models and obtain metrics
 
 # Import modules

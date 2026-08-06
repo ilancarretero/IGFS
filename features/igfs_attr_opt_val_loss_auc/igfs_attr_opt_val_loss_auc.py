@@ -1,3 +1,13 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: attribution extraction (joint AUC + loss criterion)
+#
+# Regime used for the reported results. A checkpoint is kept only when the
+# validation AUC does not decrease AND the validation loss does not increase,
+# after a 500-epoch warm-up; the LR scheduler becomes active from epoch 1000.
+# This avoids locking onto the noisy early-epoch AUC peaks that small cohorts
+# produce, which in turn destabilizes the attributions.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

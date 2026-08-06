@@ -1,3 +1,28 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 3: class-conditioned aggregation and feature selection
+#
+# Core of the method: turns the per-sample attribution matrices into a single
+# global ranking.
+#
+# Aggregation operators
+#   mean / median          per-feature statistic over the samples of one class
+#   mode_mean / mode_median  rank features WITHIN each sample first, count how
+#                          often each one reaches the top-k (frequency), then
+#                          break ties with the mean/median attribution
+#
+# Class fusion
+#   pos / neg              top-k from a single class-conditioned ranking
+#   pos_neg                balanced 50/50 split, resolving iteratively the
+#                          features that appear in both rankings
+#   pos_neg_mod            merge both rankings by attribution magnitude (and
+#                          frequency for the mode_* operators), deduplicate,
+#                          take top-k
+#
+# Class 0 is ranked ascending (most negative evidence first) and class 1
+# descending (most positive evidence first), so both directions of evidence
+# survive the aggregation instead of cancelling out.
+# -----------------------------------------------------------------------------
+
 # Functios to apply in the main script
 
 # Load modules

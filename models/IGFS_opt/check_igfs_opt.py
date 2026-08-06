@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification run (validation-loss criterion)
+#
+# Re-trains the Optuna-selected configuration over the five folds and logs the
+# complete learning curves, per-epoch metrics and fold predictions to MLflow, so
+# the configuration can be inspected before Stage 2 consumes it.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

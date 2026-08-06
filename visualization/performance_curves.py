@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: performance-vs-budget curves for the SoA selectors
+#
+# Reads the state-of-the-art comparison CSVs and plots the mean AUC (with the
+# spread across downstream classifiers as a shaded band) against the number of
+# selected features, either per dataset or pooled over the three benchmarks.
+# -----------------------------------------------------------------------------
+
 # CODE TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

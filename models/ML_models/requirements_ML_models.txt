@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 4: pinned dependencies for the downstream classifiers.
+#
+# Includes mlflow for experiment tracking and xgboost for the boosted baseline.
+# -----------------------------------------------------------------------------
+
 numpy==1.22.2
 pandas==1.5.2
 scikit_learn==0.24.2

@@ -1,3 +1,12 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: entry point (baseline regime)
+#
+# Launch from the project root -- paths are resolved relative to it and
+# ./src/data is appended to sys.path.
+# Loads and standardizes the training split, then loops over the three seeds
+# extracting Integrated Gradients attributions fold by fold.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

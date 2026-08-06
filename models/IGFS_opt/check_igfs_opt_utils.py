@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification helpers (validation-loss criterion)
+#
+# Adds full MLflow instrumentation to the training loop: per-epoch train and
+# validation losses plus the seven classification metrics, so the curves can be
+# compared across seeds and folds.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

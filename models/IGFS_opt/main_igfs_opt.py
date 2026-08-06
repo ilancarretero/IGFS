@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: Optuna study entry point
+#
+# Creates -- or resumes -- a SQLite-backed Optuna study and maximizes the mean
+# cross-validated AUC. The study file doubles as the experiment log and can be
+# browsed with optuna-dashboard.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

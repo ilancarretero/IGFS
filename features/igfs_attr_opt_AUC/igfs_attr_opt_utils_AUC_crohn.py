@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: AUC-regime helpers (Crohn)
+#
+# Crohn counterpart of igfs_attr_opt_utils_AUC: same training machinery, with
+# the encoder geometry and hyperparameters selected for GDS1615.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection auxiliary classes and functions
 
 # Import modules 

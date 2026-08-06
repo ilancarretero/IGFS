@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: Optuna objective (Crohn)
+#
+# Crohn variant of igfs_opt: same search space, wired to the *_crohn helpers
+# whose training loop reports the best validation loss instead of the best AUC.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

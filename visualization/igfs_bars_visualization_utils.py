@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: helpers for the IGFS ablation bar charts
+#
+# Adds the budget filter on top of the fs_method prefix filter, and uses a
+# complementary blue palette so the four variants remain distinguishable.
+# -----------------------------------------------------------------------------
+
 # FUNCTIONS TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules
@@ -43,7 +50,7 @@ def viz_res_igfs(df_list_mean_std, legend_names, args, viz_path):
         '#0057B7',  # Azul cobalto, un tono medio de azul puro  
         '#89CFF0',  # Azul bebé, claro y con alto brillo 
     ]
-    # plt.rcParams['axes.prop_cycle'] = cycler(color=complementary_blue_palette)
+    plt.rcParams['axes.prop_cycle'] = cycler(color=complementary_blue_palette)
     fig, ax = plt.subplots()
     #ax = fig.add_axes([0,0,1,1])
     equidistant_pos = np.arange(df_list_mean_std[0]['model'].unique().shape[0])
@@ -76,7 +83,7 @@ def viz_res_igfs(df_list_mean_std, legend_names, args, viz_path):
     ax.set_position([box.x0, box.y0 + box.height * 0.2,
                  box.width, box.height * 0.85])
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.2),
-          fancybox=True, shadow=True, ncol=4)
+          fancybox=True, shadow=True, ncol=2)
     #plt.tight_layout()
     plt.savefig(viz_path + 'ML_models_' + args.db + '.png', dpi=1000)
     plt.show()

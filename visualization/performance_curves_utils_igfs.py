@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 5: helpers for the IGFS performance curves
+#
+# Same read / wrangle / render structure as performance_curves_utils, adapted to
+# the IGFS results CSVs.
+# -----------------------------------------------------------------------------
+
 # FUNCTIONS TO REPRESENT THE PERFORMANCE CURVES FOR EACH DATABASE 
 
 # Import modules

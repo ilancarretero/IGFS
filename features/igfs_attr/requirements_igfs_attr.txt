@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: pinned dependencies for attribution extraction.
+#
+# Versions match the nvcr.io/nvidia/pytorch:23.10-py3 container used in the paper.
+# -----------------------------------------------------------------------------
+
 captum==0.6.0
 numpy==1.22.2
 pandas==1.5.2

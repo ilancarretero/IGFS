@@ -1,3 +1,9 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification run, AUC criterion (Crohn)
+#
+# Crohn-specific copy of check_igfs_opt_AUC.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

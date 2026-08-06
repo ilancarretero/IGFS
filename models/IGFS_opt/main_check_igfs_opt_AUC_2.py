@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification entry point, AUC criterion (Crohn)
+#
+# Launch from the project root. Points at a separate MLflow port so the Crohn
+# sweep can run alongside the other two benchmarks.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 

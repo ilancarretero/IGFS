@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 1: verification run (validation-AUC criterion)
+#
+# Same verification protocol as check_igfs_opt, selecting the checkpoint by
+# validation AUC and annealing the learning rate on plateau.
+# -----------------------------------------------------------------------------
+
 # Integrated Gradients Feature Selection 
 
 # Import modules

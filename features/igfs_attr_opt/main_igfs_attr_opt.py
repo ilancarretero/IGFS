@@ -1,3 +1,10 @@
+# -----------------------------------------------------------------------------
+# IGFS - Stage 2: entry point (early stopping on validation loss)
+#
+# Launch from the project root. --root_models_path controls where the per-fold
+# checkpoints are cached and reused.
+# -----------------------------------------------------------------------------
+
 # Main code to select important features with IGFS method
 
 # Import modules 
