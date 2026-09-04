@@ -1,7 +1,7 @@
-<h1 align="center">🧬 Class-Conditioned Aggregation of Integrated Gradients for Global Feature Selection in High-Dimensional Biological Data</h1>
+<h1 align="center">🧬 Class-Conditioned Aggregation of Integrated Gradients for Global Feature Selection in High-Dimensional Biological Microarray Data</h1>
 
 <p align="center">Ilán Carretero, Rocío del Amor, Valery Naranjo</p>
-<p align="center"><b>Submitted to IEEE Access</b></p>
+<p align="center"><b>Submitted to Machine Learning with Applications (MLWA)</b></p>
 
 <br>
 
@@ -14,7 +14,7 @@
 ### TL;DR
 
 <p align="justify">
-Feature selection is essential for high-dimensional biological data, where the number of variables often exceeds the number of samples by orders of magnitude. Most deep-learning-based feature selection methods embed selection into model optimization, coupling the retained subset to an architecture and budget. Integrated Gradients offers a post-hoc alternative, but its explanations are local, signed, and class-dependent, making their aggregation into a global selection criterion non-trivial. We introduce <b>Integrated Gradients Feature Selection (IGFS)</b>, a post-hoc framework that computes out-of-fold attributions for correctly classified samples and aggregates them independently for each class. For a budget <i>k</i>, IGFS merges candidates from both class-specific rankings according to attribution magnitude, removes duplicates, and retains the first <i>k</i> unique variables. Additional budgets require only repeating this merging stage, without retraining the neural models or recomputing explanations. We evaluate IGFS on three microarray datasets, six downstream classifiers, and nine selection budgets using held-out test partitions and non-parametric statistical analysis. At <i>k</i>&nbsp;=&nbsp;30, IGFS achieves the highest average performance across all dataset&ndash;metric combinations, with dataset-specific AUC gains ranging from 2.78 to 5.69 percentage points over the strongest competing deep-learning-based selector. Across budgets, IGFS obtains the best average rank and the most consistent predictive performance among the evaluated methods.
+Feature selection is essential for high-dimensional biological microarray data, where the number of variables often exceeds the number of samples by orders of magnitude. Most deep-learning-based feature selection methods embed selection into model optimization, coupling the retained subset to an architecture and budget. Integrated Gradients offers a post-hoc alternative, but its explanations are local, signed, and class-dependent, making their aggregation into a global selection criterion non-trivial. We introduce <b>Integrated Gradients Feature Selection (IGFS)</b>, a post-hoc framework that computes out-of-fold attributions for correctly classified samples and aggregates them independently for each class. For a budget <i>k</i>, IGFS merges candidates from both class-specific rankings according to attribution magnitude, removes duplicates, and retains the first <i>k</i> unique variables. Additional budgets require only repeating this merging stage, without retraining the neural models or recomputing explanations. We evaluate IGFS on three microarray datasets, six downstream classifiers, and nine selection budgets using held-out test partitions and non-parametric statistical analysis. At <i>k</i>&nbsp;=&nbsp;30, IGFS achieves the highest average performance across all dataset&ndash;metric combinations, with dataset-specific AUC gains ranging from 2.78 to 5.69 percentage points over the strongest competing deep-learning-based selector. Across budgets, IGFS obtains the best average rank and the most consistent predictive performance among the evaluated methods.
 </p>
 
 ---
@@ -413,9 +413,9 @@ The seed list and the feature-budget grid are defined once in `n_seeds()` and `n
 ```bibtex
 @article{carretero2026igfs,
   title   = {Class-Conditioned Aggregation of Integrated Gradients for Global
-             Feature Selection in High-Dimensional Biological Data},
+             Feature Selection in High-Dimensional Biological Microarray Data},
   author  = {Carretero, Il{\'a}n and del Amor, Roc{\'i}o and Naranjo, Valery},
-  journal = {Submitted to IEEE Access},
+  journal = {Submitted to MLWA},
   year    = {2026}
 }
 ```
