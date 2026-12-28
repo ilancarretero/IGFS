@@ -3,7 +3,7 @@
 #
 # Defines the end-to-end autoencoder + classifier, the SubModel wrapper that
 # exposes only F = h_psi o f_phi to Captum, the train/evaluate loops, the
-# classification report, the Integrated Gradients call (900 steps) and the
+# classification report, the Integrated Gradients call (50 steps) and the
 # per-class attribution wrangling that feeds Stage 3.
 # -----------------------------------------------------------------------------
 
@@ -243,7 +243,9 @@ def optim_param_hparam_nn(args, sheet_n='hyp_optim'):
     return criterion_rec, criterion_clf, learning_rate, epochs, neurons, classes
 
 # Obtain metrics
-def report_classification_results(y_true, y_pred, classes):
+# previous version
+# def report_classification_results(y_true, y_pred, classes):
+def report_classification_results(y_true, y_pred, classes, y_score):
     """ Print confusion matrix and show metrics """
     # Extract confusion matrix
     y_true = np.array(y_true)
@@ -281,7 +283,9 @@ def report_classification_results(y_true, y_pred, classes):
     NPV.append(str(round(npv,4)))
     F.append(str(round(f1_s,4)))
     ACC.append(str(round(acc,4)))
-    auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    # previous version
+    # auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    auc = roc_auc_score(y_true=y_true.ravel(), y_score=np.asarray(y_score).ravel())
     metrics_array = np.array([acc, sen, spe, ppv, npv, f1_s, auc])
     return metrics_array
 
@@ -289,9 +293,14 @@ def clf_results(labels, out, classes):
     labels_cpu = torch.Tensor.cpu(labels)
     predictions = torch.round(out)
     predictions_cpu = torch.Tensor.cpu(predictions)
-    y_pred = predictions_cpu.numpy().astype(int)
+    # previous version
+    # y_pred = predictions_cpu.numpy().astype(int)
+    y_pred = predictions_cpu.detach().numpy().astype(int)
     y_true = labels_cpu.numpy().astype(int)
-    results = report_classification_results(y_true, y_pred, classes)
+    # previous version
+    # results = report_classification_results(y_true, y_pred, classes)
+    y_score = out.detach().cpu().numpy()
+    results = report_classification_results(y_true, y_pred, classes, y_score)
     return y_pred, y_true, results
     
 # Integrated gradients relevance feature method
@@ -316,7 +325,9 @@ def IG_attributions(submodel, val_cv, y_val, round_pred, val_samples=7): # OJO: 
     # Apply integrated gradients
     val_tensor = torch.FloatTensor(val_cv.values).to(device)
     ig = IntegratedGradients(submodel)
-    attr, delta = ig.attribute(val_tensor, n_steps=900, return_convergence_delta=True) #optimal number of steps
+    # previous version
+    # attr, delta = ig.attribute(val_tensor, n_steps=900, return_convergence_delta=True) #optimal number of steps
+    attr, delta = ig.attribute(val_tensor, n_steps=50, return_convergence_delta=True)
     attr = attr.to('cpu').detach().numpy()
     delta = delta.to('cpu').numpy()
     

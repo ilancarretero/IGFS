@@ -69,7 +69,9 @@ def ML_classifiers(seed_number):
             }
     return classifiers
 
-def report_classification_results(y_true, y_pred, classes):
+# previous version
+# def report_classification_results(y_true, y_pred, classes):
+def report_classification_results(y_true, y_pred, classes, y_score):
     """ Print confusion matrix and show metrics """
     # Extract confusion matrix
     y_true = np.array(y_true)
@@ -103,7 +105,9 @@ def report_classification_results(y_true, y_pred, classes):
     NPV.append(str(round(npv,4)))
     F.append(str(round(f1_s,4)))
     ACC.append(str(round(acc,4)))
-    auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    # previous version
+    # auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    auc = roc_auc_score(y_true=y_true.ravel(), y_score=np.asarray(y_score).ravel())
     metrics_array = np.array([acc, sen, spe, ppv, npv, f1_s, auc])
     return metrics_array
 
@@ -115,11 +119,19 @@ def train_pred_loop(classifiers, X_train, y_train, X_test, y_test, classes, seed
                     ('clf', classifier)
                 ])
         # Train the classifier
-        pipeline.fit(X_train, y_train)
+        # previous version
+        # pipeline.fit(X_train, y_train)
+        pipeline.fit(X_train, np.asarray(y_train).ravel())
         # Apply to the test set
         y_pred = pipeline.predict(X_test)
         # Compute metrics
-        results = report_classification_results(y_test, y_pred, classes)
+        # previous version
+        # results = report_classification_results(y_test, y_pred, classes)
+        if hasattr(pipeline, 'predict_proba'):
+            y_score = pipeline.predict_proba(X_test)[:, 1]
+        else:
+            y_score = pipeline.decision_function(X_test)
+        results = report_classification_results(y_test, y_pred, classes, y_score)
         # mlflow run name
         if sel_vars != X_train.shape[1]:
             mlflow_run_name = args.db + '_' + args.fs_method + '_seed_' + str(seed) + '_sel_vars_' + str(sel_vars) + '_model_' + name

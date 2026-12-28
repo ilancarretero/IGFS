@@ -313,24 +313,36 @@ def train_eval_loop(epochs, train_tensor, y_train_tensor, val_tensor, y_val_tens
         running_loss = 0.0
         running_acc = 0.0
         counter = 0
-        y_pred_total_t = []
-        y_true_total_t = []
-        n_metrics = 7
-        results_total_t = np.zeros(n_metrics)
+        # previous version
+        # y_pred_total_t = []
+        # y_true_total_t = []
+        # n_metrics = 7
+        # results_total_t = np.zeros(n_metrics)
+        train_labels = []
+        train_scores = []
         for x_train_batch, y_train_batch in train_batches:
             train_loss, train_acc, labels, out = train(x_train_batch, y_train_batch, model, optimizer, criterion_rec, criterion_clf, params, weight_rec=params['weight_recon'], weight_bce=params['weight_cl'])
             running_loss += train_loss
             running_acc += train_acc
             counter += 1
-            if np.all(labels.cpu().numpy().astype(int)== labels.cpu().numpy().astype(int)[0]):
-                continue
-            y_pred_t, y_true_t, results_t = clf_results(labels, torch.sigmoid(out), classes)
-            y_pred_total_t += y_pred_t.squeeze().tolist()
-            y_true_total_t += y_true_t.squeeze().tolist()
-            results_total_t += results_t
+            # previous version
+            # if np.all(labels.cpu().numpy().astype(int)== labels.cpu().numpy().astype(int)[0]):
+            #     continue
+            # y_pred_t, y_true_t, results_t = clf_results(labels, torch.sigmoid(out), classes)
+            # y_pred_total_t += y_pred_t.squeeze().tolist()
+            # y_true_total_t += y_true_t.squeeze().tolist()
+            # results_total_t += results_t
+            train_labels.append(labels.detach())
+            train_scores.append(torch.sigmoid(out.detach()))
         loss_per_epoch = running_loss / counter
         acc_per_epoch = running_acc / counter
-        results_t_per_epoch = results_total_t / counter
+        # previous version
+        # results_t_per_epoch = results_total_t / counter
+        y_pred_t, y_true_t, results_t_per_epoch = clf_results(
+            torch.cat(train_labels), torch.cat(train_scores), classes
+        )
+        y_pred_total_t = y_pred_t.ravel().tolist()
+        y_true_total_t = y_true_t.ravel().tolist()
         mlflow.log_metric('train loss', loss_per_epoch, step=epoch)
         mlflow.log_metric('train accuracy', acc_per_epoch, step=epoch)
         mlflow.log_metric('train ACC', results_t_per_epoch[0], step=epoch)
@@ -361,6 +373,7 @@ def train_eval_loop(epochs, train_tensor, y_train_tensor, val_tensor, y_val_tens
             best_results_t = results_t_per_epoch
             best_results_v = results_v
             best_y_pred_total_t = y_pred_total_t
+            best_y_true_total_t = y_true_total_t
             best_y_pred_v = y_pred_v
             best_epochs = epoch
         else:
@@ -375,10 +388,14 @@ def train_eval_loop(epochs, train_tensor, y_train_tensor, val_tensor, y_val_tens
             print(f'\tTrain Loss: {loss_per_epoch:.3f} | Train Acc: {acc_per_epoch:.2f}%')
             print(f'\t Val. Loss: {valid_loss:.3f} |  Val. Acc: {valid_acc:.2f}%')  
     print(f'---------------------------- CV: {i} -------------------------------------')    
-    return best_v_loss, best_t_loss, best_results_t, best_results_v, y_true_total_t, best_y_pred_total_t, y_true_v, best_y_pred_v, best_epochs
+    # previous version
+    # return best_v_loss, best_t_loss, best_results_t, best_results_v, y_true_total_t, best_y_pred_total_t, y_true_v, best_y_pred_v, best_epochs
+    return best_v_loss, best_t_loss, best_results_t, best_results_v, best_y_true_total_t, best_y_pred_total_t, y_true_v, best_y_pred_v, best_epochs
 
 # Obtain metrics
-def report_classification_results(y_true, y_pred, classes):
+# previous version
+# def report_classification_results(y_true, y_pred, classes):
+def report_classification_results(y_true, y_pred, classes, y_score):
     """ Print confusion matrix and show metrics """
     # Extract confusion matrix
     y_true = np.array(y_true)
@@ -416,7 +433,9 @@ def report_classification_results(y_true, y_pred, classes):
     NPV.append(str(round(npv,4)))
     F.append(str(round(f1_s,4)))
     ACC.append(str(round(acc,4)))
-    auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    # previous version
+    # auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    auc = roc_auc_score(y_true=y_true.ravel(), y_score=np.asarray(y_score).ravel())
     metrics_array = np.array([acc, sen, spe, ppv, npv, f1_s, auc])
     return metrics_array
 
@@ -426,5 +445,8 @@ def clf_results(labels, out, classes):
     predictions_cpu = torch.Tensor.cpu(predictions)
     y_pred = predictions_cpu.detach().numpy().astype(int)
     y_true = labels_cpu.numpy().astype(int)
-    results = report_classification_results(y_true, y_pred, classes)
+    # previous version
+    # results = report_classification_results(y_true, y_pred, classes)
+    y_score = out.detach().cpu().numpy()
+    results = report_classification_results(y_true, y_pred, classes, y_score)
     return y_pred, y_true, results

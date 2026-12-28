@@ -302,7 +302,9 @@ def train_eval_loop(epochs, train_tensor, y_train_tensor, val_tensor, y_val_tens
     return best_v_AUC
 
 # Obtain metrics
-def report_classification_results(y_true, y_pred, classes):
+# previous version
+# def report_classification_results(y_true, y_pred, classes):
+def report_classification_results(y_true, y_pred, classes, y_score):
     """ Print confusion matrix and show metrics """
     # Extract confusion matrix
     y_true = np.array(y_true)
@@ -340,7 +342,9 @@ def report_classification_results(y_true, y_pred, classes):
     NPV.append(str(round(npv,4)))
     F.append(str(round(f1_s,4)))
     ACC.append(str(round(acc,4)))
-    auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    # previous version
+    # auc = roc_auc_score(y_true=y_true, y_score=y_pred)
+    auc = roc_auc_score(y_true=y_true.ravel(), y_score=np.asarray(y_score).ravel())
     metrics_array = np.array([acc, sen, spe, ppv, npv, f1_s, auc])
     return metrics_array
 
@@ -348,7 +352,12 @@ def clf_results(labels, out, classes):
     labels_cpu = torch.Tensor.cpu(labels)
     predictions = torch.round(out)
     predictions_cpu = torch.Tensor.cpu(predictions)
-    y_pred = predictions_cpu.numpy().astype(int)
+    # previous version
+    # y_pred = predictions_cpu.numpy().astype(int)
+    y_pred = predictions_cpu.detach().numpy().astype(int)
     y_true = labels_cpu.numpy().astype(int)
-    results = report_classification_results(y_true, y_pred, classes)
+    # previous version
+    # results = report_classification_results(y_true, y_pred, classes)
+    y_score = out.detach().cpu().numpy()
+    results = report_classification_results(y_true, y_pred, classes, y_score)
     return y_pred, y_true, results
